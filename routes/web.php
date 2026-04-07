@@ -14,11 +14,13 @@ use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\ProductVariantGeneratorController;
 use App\Http\Controllers\Admin\ProductVariantController;
 use App\Http\Controllers\Admin\PurchaseHistoryController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\SizeController;
 use App\Http\Controllers\Admin\StockAdjustmentController;
 use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\Admin\SupplierAnalyticsController;
+use App\Http\Controllers\Admin\WebsiteSettingController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -100,6 +102,17 @@ Route::middleware(['auth', 'verified'])
             ->name('purchases.index')
             ->middleware('permission:inventory.manage');
 
+        Route::get('reports', [ReportController::class, 'index'])
+            ->name('reports.index')
+            ->middleware('permission:report.view');
+
+        Route::get('website-settings', [WebsiteSettingController::class, 'edit'])
+            ->name('website-settings.edit')
+            ->middleware('permission:setting.manage');
+        Route::put('website-settings', [WebsiteSettingController::class, 'update'])
+            ->name('website-settings.update')
+            ->middleware('permission:setting.manage');
+
         Route::get('orders', [OrderController::class, 'index'])
             ->name('orders.index')
             ->middleware('permission:order.view');
@@ -127,6 +140,12 @@ Route::middleware(['auth', 'verified'])
             ->middleware('permission:invoice.generate');
         Route::get('invoices/{invoice}', [InvoiceController::class, 'show'])
             ->name('invoices.show')
+            ->middleware('permission:invoice.view');
+        Route::get('invoices/{invoice}/print', [InvoiceController::class, 'print'])
+            ->name('invoices.print')
+            ->middleware('permission:invoice.view');
+        Route::get('invoices/{invoice}/export', [InvoiceController::class, 'export'])
+            ->name('invoices.export')
             ->middleware('permission:invoice.view');
         Route::patch('invoices/{invoice}/status', [InvoiceController::class, 'updateStatus'])
             ->name('invoices.update-status')

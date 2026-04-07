@@ -5,7 +5,11 @@
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">Invoice Details</h2>
                 <p class="mt-1 text-sm text-gray-500">{{ $invoice->invoice_number }}</p>
             </div>
-            <a href="{{ route('admin.invoices.index') }}" class="text-sm font-medium text-gray-600 hover:text-gray-900">Back to Invoices</a>
+            <div class="flex items-center gap-3">
+                <a href="{{ route('admin.invoices.print', $invoice) }}" class="text-sm font-medium text-sky-600 hover:text-sky-900">Print View</a>
+                <a href="{{ route('admin.invoices.export', $invoice) }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-900">Export HTML</a>
+                <a href="{{ route('admin.invoices.index') }}" class="text-sm font-medium text-gray-600 hover:text-gray-900">Back to Invoices</a>
+            </div>
         </div>
     </x-slot>
 

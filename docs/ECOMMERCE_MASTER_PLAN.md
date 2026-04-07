@@ -348,15 +348,19 @@ For the first production-ready release, the priority should be:
 - Order-linked delivery workflow created
 - Landing page management foundation created
 - Public home page bound to managed landing content
+- Reports dashboard foundation created
+- Website setup foundation created
+- Invoice print formatting created
+- Invoice HTML export workflow created
 
 ## 12. Immediate Next Tasks
 
-1. Build reports and website setup modules.
-2. Add supplier performance filters and exportable analytics.
-3. Add drag-and-drop gallery sorting and richer variant media actions.
-4. Add invoice print/export formatting.
-5. Add courier tracking links and delivery activity logs.
-6. Expand landing pages into multi-layout sections and publish scheduling.
+1. Add supplier performance filters and exportable analytics.
+2. Add drag-and-drop gallery sorting and richer variant media actions.
+3. Add courier tracking links and delivery activity logs.
+4. Expand landing pages into multi-layout sections and publish scheduling.
+5. Expand reports with exports and chart widgets.
+6. Add PDF invoice generation and branded email sending.
 
 ## 13. Default Seed Credentials
 

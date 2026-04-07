@@ -89,6 +89,16 @@
                             {{ __('Landing Pages') }}
                         </x-nav-link>
                     @endif
+                    @if (auth()->user()->can('report.view'))
+                        <x-nav-link :href="route('admin.reports.index')" :active="request()->routeIs('admin.reports.*')">
+                            {{ __('Reports') }}
+                        </x-nav-link>
+                    @endif
+                    @if (auth()->user()->can('setting.manage'))
+                        <x-nav-link :href="route('admin.website-settings.edit')" :active="request()->routeIs('admin.website-settings.*')">
+                            {{ __('Website Setup') }}
+                        </x-nav-link>
+                    @endif
                 </div>
             </div>
 
@@ -221,6 +231,16 @@
             @if (auth()->user()->can('landing-page.view'))
                 <x-responsive-nav-link :href="route('admin.landing-pages.index')" :active="request()->routeIs('admin.landing-pages.*')">
                     {{ __('Landing Pages') }}
+                </x-responsive-nav-link>
+            @endif
+            @if (auth()->user()->can('report.view'))
+                <x-responsive-nav-link :href="route('admin.reports.index')" :active="request()->routeIs('admin.reports.*')">
+                    {{ __('Reports') }}
+                </x-responsive-nav-link>
+            @endif
+            @if (auth()->user()->can('setting.manage'))
+                <x-responsive-nav-link :href="route('admin.website-settings.edit')" :active="request()->routeIs('admin.website-settings.*')">
+                    {{ __('Website Setup') }}
                 </x-responsive-nav-link>
             @endif
         </div>

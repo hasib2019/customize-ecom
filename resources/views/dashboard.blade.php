@@ -83,6 +83,12 @@
                             <a href="{{ route('admin.landing-pages.index') }}" class="block rounded-lg border border-gray-200 px-4 py-3 text-sm font-medium text-gray-700 transition hover:border-indigo-300 hover:text-indigo-700">
                                 Manage Landing Pages
                             </a>
+                            <a href="{{ route('admin.reports.index') }}" class="block rounded-lg border border-gray-200 px-4 py-3 text-sm font-medium text-gray-700 transition hover:border-indigo-300 hover:text-indigo-700">
+                                View Reports
+                            </a>
+                            <a href="{{ route('admin.website-settings.edit') }}" class="block rounded-lg border border-gray-200 px-4 py-3 text-sm font-medium text-gray-700 transition hover:border-indigo-300 hover:text-indigo-700">
+                                Website Setup
+                            </a>
                             <a href="{{ route('admin.purchases.index') }}" class="block rounded-lg border border-gray-200 px-4 py-3 text-sm font-medium text-gray-700 transition hover:border-indigo-300 hover:text-indigo-700">
                                 Purchase History
                             </a>

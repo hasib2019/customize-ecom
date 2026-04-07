@@ -18,6 +18,7 @@ use App\Models\ProductVariant;
 use App\Models\Size;
 use App\Models\Supplier;
 use App\Models\User;
+use App\Models\WebsiteSetting;
 use Database\Seeders\RoleAndPermissionSeeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -1389,5 +1390,134 @@ class MasterDataManagementTest extends TestCase
         $response->assertSee('Dynamic Storefront');
         $response->assertSee('Managed Feature One');
         $response->assertSee('Custom footer note');
+    }
+
+    public function test_super_admin_can_view_reports_dashboard(): void
+    {
+        $this->seed(RoleAndPermissionSeeder::class);
+
+        $user = User::factory()->create();
+        $user->assignRole('Super Admin');
+
+        $response = $this->actingAs($user)->get(route('admin.reports.index'));
+
+        $response->assertOk();
+        $response->assertSee('Reports');
+        $response->assertSee('Inventory Snapshot');
+    }
+
+    public function test_super_admin_can_update_website_settings(): void
+    {
+        $this->seed(RoleAndPermissionSeeder::class);
+
+        $user = User::factory()->create();
+        $user->assignRole('Super Admin');
+
+        $response = $this->actingAs($user)->put(route('admin.website-settings.update'), [
+            'site_name' => 'Managed Commerce',
+            'site_tagline' => 'Smarter ecommerce setup',
+            'support_email' => 'support@example.com',
+            'support_phone' => '01800000000',
+            'address' => 'Dhaka, Bangladesh',
+            'currency_code' => 'BDT',
+            'currency_symbol' => 'Tk',
+            'is_store_open' => '1',
+        ]);
+
+        $response->assertRedirect(route('admin.website-settings.edit'));
+
+        $this->assertDatabaseHas('website_settings', [
+            'site_name' => 'Managed Commerce',
+            'site_tagline' => 'Smarter ecommerce setup',
+            'support_email' => 'support@example.com',
+            'currency_code' => 'BDT',
+            'currency_symbol' => 'Tk',
+            'is_store_open' => true,
+        ]);
+
+        $homeResponse = $this->get(route('home'));
+        $homeResponse->assertOk();
+        $homeResponse->assertSee('Managed Commerce');
+        $homeResponse->assertSee('support@example.com');
+    }
+
+    public function test_super_admin_can_view_printable_invoice(): void
+    {
+        $this->seed(RoleAndPermissionSeeder::class);
+
+        $user = User::factory()->create();
+        $user->assignRole('Super Admin');
+
+        WebsiteSetting::create([
+            'site_name' => 'Billing Store',
+            'support_email' => 'billing@example.com',
+            'currency_code' => 'BDT',
+            'currency_symbol' => 'Tk',
+            'is_store_open' => true,
+        ]);
+
+        $order = Order::create([
+            'user_id' => $user->id,
+            'order_number' => 'ORD-PRINT01',
+            'customer_name' => 'Print Customer',
+            'subtotal' => 150,
+            'discount_amount' => 10,
+            'shipping_amount' => 20,
+            'total_amount' => 160,
+            'payment_status' => 'pending',
+            'status' => 'confirmed',
+        ]);
+
+        $invoice = Invoice::create([
+            'order_id' => $order->id,
+            'invoice_number' => 'INV-PRINT01',
+            'status' => 'issued',
+            'total_amount' => 160,
+            'issued_at' => now(),
+            'notes' => 'Printable invoice note',
+        ]);
+
+        $response = $this->actingAs($user)->get(route('admin.invoices.print', $invoice));
+
+        $response->assertOk();
+        $response->assertSee('Billing Store');
+        $response->assertSee('INV-PRINT01');
+        $response->assertSee('Print Customer');
+        $response->assertSee('Printable invoice note');
+    }
+
+    public function test_super_admin_can_export_invoice_html(): void
+    {
+        $this->seed(RoleAndPermissionSeeder::class);
+
+        $user = User::factory()->create();
+        $user->assignRole('Super Admin');
+
+        $order = Order::create([
+            'user_id' => $user->id,
+            'order_number' => 'ORD-EXPORT01',
+            'customer_name' => 'Export Customer',
+            'subtotal' => 100,
+            'discount_amount' => 0,
+            'shipping_amount' => 0,
+            'total_amount' => 100,
+            'payment_status' => 'pending',
+            'status' => 'confirmed',
+        ]);
+
+        $invoice = Invoice::create([
+            'order_id' => $order->id,
+            'invoice_number' => 'INV-EXPORT01',
+            'status' => 'issued',
+            'total_amount' => 100,
+            'issued_at' => now(),
+        ]);
+
+        $response = $this->actingAs($user)->get(route('admin.invoices.export', $invoice));
+
+        $response->assertOk();
+        $response->assertHeader('content-disposition', 'attachment; filename="INV-EXPORT01.html"');
+        $response->assertSee('INV-EXPORT01');
+        $response->assertSee('Export Customer');
     }
 }

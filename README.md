@@ -55,6 +55,10 @@ The project currently includes:
 - Order-linked delivery workflow
 - Landing page management foundation
 - Public home page bound to landing content
+- Reports dashboard foundation
+- Website setup foundation
+- Invoice print formatting
+- Invoice HTML export workflow
 - Master planning document for full ecommerce scope
 
 ## Documentation
@@ -82,8 +86,8 @@ php artisan serve
 ## Recommended Next Build Steps
 
 1. Confirm MySQL credentials in `.env`.
-2. Build reporting and website setup modules.
-3. Add supplier performance filters and exportable analytics.
-4. Add drag-and-drop gallery sorting and richer variant media actions.
-5. Add invoice print/export formatting.
-6. Add courier tracking links, delivery logs, and richer landing page sections.
+2. Add supplier performance filters and exportable analytics.
+3. Add drag-and-drop gallery sorting and richer variant media actions.
+4. Add courier tracking links, delivery logs, and richer landing page sections.
+5. Expand reports with exports and chart widgets.
+6. Add PDF invoice generation and branded email sending.

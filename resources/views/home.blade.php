@@ -55,4 +55,17 @@
             </div>
 
             <div class="mt-12 rounded-2xl border border-indigo-400/30 bg-indigo-500/10 p-6 text-sm text-indigo-100">
-                {{ $landingPage?->footer_note ?: 'Starter foundation already includes Laravel 12, authentication scaffolding, and role/permission setup. Full project scope is documente
+                {{ $landingPage?->footer_note ?: 'Starter foundation already includes Laravel 12, authentication scaffolding, and role/permission setup. Full project scope is documented in docs/ECOMMERCE_MASTER_PLAN.md.' }}
+                @if ($websiteSetting?->support_email || $websiteSetting?->support_phone)
+                    <div class="mt-2">
+                        Support:
+                        {{ $websiteSetting->support_email ?? 'N/A' }}
+                        @if ($websiteSetting?->support_phone)
+                            | {{ $websiteSetting->support_phone }}
+                        @endif
+                    </div>
+                @endif
+            </div>
+        </main>
+    </body>
+</html>
